@@ -2,6 +2,7 @@ import { GetSignedUrlConfig } from "@google-cloud/storage";
 import { Storage } from "@google-cloud/storage";
 import { win32 } from "path";
 import { StorageControlClient } from "@google-cloud/storage-control";
+import "dotenv/config";
 
 // UBLA BUCKET
 const bucket1 = "inky_test_bucket";
@@ -131,7 +132,8 @@ async function makePrivate(
 }
 
 export default async function main(): Promise<void> {
-  await listBuckets();
+  console.log(process.env.GOOGLE_APPLICATION_CREDENTIALS);
+  await listBuckets().catch(console.error);
   await listFiles(bucket2);
   await listManagedFolders(bucket1);
   await makePublic(bucket2, file1);
