@@ -3,7 +3,9 @@ import { Storage } from "@google-cloud/storage";
 import { win32 } from "path";
 import { StorageControlClient } from "@google-cloud/storage-control";
 
+// UBLA BUCKET
 const bucket1 = "inky_test_bucket";
+// ACL BUCKET
 const bucket2 = "inky_test_bucket_2";
 const file1 = "test.txt";
 const file2 = "test2.txt";
